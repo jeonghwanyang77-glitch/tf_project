@@ -26,3 +26,8 @@ output "aws_ami_amazon_linux_id" {
 # output "ec2_instance_id" {
 #   value = aws_instance.ai-cp2-08-ec2.id
 # }
+
+# 모든 정보 조회
+output "workspace_ec2_id" {
+  value = aws_instance.web
+}
