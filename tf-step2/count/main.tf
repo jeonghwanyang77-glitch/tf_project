@@ -46,7 +46,8 @@ data "aws_ami" "amazon_linux" {
 }
 resource "aws_instance" "ai-cp2-08-ec2" {
   tags = {
-    Name = "ai-cp2-08-ec2"
+    # 리소스별 고유한 이름 부여
+    Name = "ai-cp2-08-ec2-${count.index+1}"
   }
   ami           = data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
