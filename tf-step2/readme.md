@@ -17,3 +17,14 @@ L readme.md         : 설명파일
 terraform -chdir="./tf-step2/infra" init
 terraform -chdir="C:\Users\Dell5371\Desktop\workspaces\tf_project\tf-step2\infra" init
 ```
+
+# 구조2
+```
+/tf-step2
+L infra
+    L version.tf
+    L provider.tf
+    L variable.tf    : 변수 정의
+    L terraform.tfvars, dev.tfvars : 변수 정의
+L readme.md
+```
