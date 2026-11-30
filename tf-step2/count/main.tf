@@ -99,4 +99,8 @@ resource "aws_instance" "ai-cp2-08-ec2" {
 # resource "aws_eip" "ai-cp2-08-eip" {
 #   instance = aws_instance.ai-cp2-08-ec2.id
 #   domain   = "vpc"
+#   # EIP는 삭제하지 않는다
+#   lifecycle {
+#     prevent_destroy = true
+#   }
 # }
