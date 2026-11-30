@@ -15,15 +15,22 @@ resource "aws_security_group" "ai-cp2-08-sg" {
     protocol    = "tcp"
     from_port   = 22
     to_port     = 22
-    cidr_blocks = ["222.108.125.33/32"]
-    description = "SSH"
+    cidr_blocks = ["0.0.0.0/0"]
+    #description = "SSH"
   }
   ingress {
     protocol    = "tcp"
     from_port   = 80
     to_port     = 80
     cidr_blocks = ["0.0.0.0/0"]
-    description = "HTTP"
+    #description = "HTTP"
+  }
+  ingress {
+    protocol    = "tcp"
+    from_port   = 443
+    to_port     = 443
+    cidr_blocks = ["0.0.0.0/0"]
+    #description = "HTTPS"
   }
   egress {
     protocol    = "-1"
