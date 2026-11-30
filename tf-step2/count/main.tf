@@ -104,3 +104,20 @@ resource "aws_instance" "ai-cp2-08-ec2" {
 #     prevent_destroy = true
 #   }
 # }
+
+# 워크스페이스 실습
+locals {
+  instance_types = {
+    # 상태 값을 키로 설정, 실습을 위해 구분했음
+    dev  = "t3.micro"
+    test = "t3.small"
+    prod = "t3.medium"
+  }
+}
+resource "aws_instance" "web" {
+  ami = data.aws_ami.amazon_linux.id
+  instance_type = local.instance_types[ terraform.workspace ]
+  tags = {
+    Name = "web-${terraform.workspace}"
+  }
+}

@@ -296,6 +296,57 @@ terraform -chdir=./tf-step2/count plan
             create_before_destroy = true
           }
         ```
+
 # workspace (작업 공간)
+- 작업 공간 관리
+```
+# 목록 조회
+terraform -chdir=./tf-step2/infra workspace list
+----
+* default : 기본으로 만들어지는 workspace
+
+# 없는 작업 공간을 선택 -> dev 선택
+terraform -chdir=./tf-step2/infra workspace select dev
+----
+Workspace "dev" doesn't exist.
+
+You can create this workspace with the "new" subcommand 
+or include the "-or-create" flag with the "select" subcommand.
+----
+
+# 생성 (기본, 개발, 테스트, 운영, ... 상태 지정)
+terraform -chdir=./tf-step2/infra workspace new dev
+----
+Created and switched to workspace "dev"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+
+# 목록 확인
+terraform -chdir=./tf-step2/infra workspace list
+---
+  default
+* dev
+
+# 추가 작업공간 생성
+terraform -chdir=./tf-step2/infra workspace new test
+terraform -chdir=./tf-step2/infra workspace new prod
+terraform -chdir=./tf-step2/infra workspace list
+----
+  default
+  dev
+* prod
+  test
+```
+
+- 작업공간(물리적)은 동일, 상태(state)만 구분 됌
+- 동일 인프라 구성 코드에서 상태(state)를 기반을 다르게 구성할 때 유용
+    - 완전 다른 코드로 구성하길 원하면 => 물리적으로 구분
+    - 동일 코드에서 상태에 따라 인스턴스 유형을 다르게 구성
+    ```
+    # main.tf, 맨 밑에 추가
+
+    ```
 
 # state (리소스 상태 조회)
