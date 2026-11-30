@@ -17,7 +17,7 @@ data "aws_vpc" "default" {
 data "aws_subnets" "default" {
   filter {
     name = "vpc-id"
-    # n개의 서브넷 정보가 조회되어서 리스트[]에 담긴다. 서브넷을 보유한 vpc의 idㄹ ㅗ조회한 것
+    # n개의 서브넷 정보가 조회되어서 리스트[]에 담긴다. 서브넷을 보유한 vpc의 id로 조회한 것
     values = [data.aws_vpc.default.id]
   }
 }
@@ -110,7 +110,7 @@ resource "aws_instance" "ai-cp2-08-ec2" {
   # 키 페어
   key_name = var.key_name
   # 서브넷
-  subnet_id = data.aws_subnets.default.ids[0] # a,b,c,d중 첫번째 a동
+  subnet_id = data.aws_subnets.default.ids[0] # a,b,c,d중 첫번째
   # 보안 그룹
   vpc_security_group_ids = [
     aws_security_group.ai-cp2-08-sg.id
