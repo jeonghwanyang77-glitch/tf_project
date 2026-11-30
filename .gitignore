@@ -1,5 +1,5 @@
 # 테라폼 초기화 후 생성된 모듈 *.exe등 제외
-.infra/.terraform/
+**/.terraform/
 
 *.tfstate
 *.tfstate.*
