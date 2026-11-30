@@ -215,6 +215,17 @@ L ...
     terraform -chdir=./tf-step2/count fmt
     terraform -chdir=./tf-step2/count init
     terraform -chdir=./tf-step2/count validate
+    ````
+    main.tf에 count 반영
+    ----
+    terraform -chdir=./tf-step2/count plan
+    terraform -chdir=./tf-step2/count apply
+    ----
+    aws ec2 대시보드 확인 > 동일한 이름을 인스턴스 생성되었음
+        => 인스턴스간 구분 x -> 해결 : 공용접두사 + 해시값
+    
+    ----
+    terraform -chdir=./tf-step2/count destroy
     ```
 
 # 구조6

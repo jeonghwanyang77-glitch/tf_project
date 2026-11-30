@@ -18,11 +18,11 @@ output "aws_ami_amazon_linux_id" {
 }
 
 # 4. eip 출력
-output "public_ip" {
-  value = aws_eip.ai-cp2-08-eip.public_ip
-}
+# output "public_ip" {
+#   value = aws_eip.ai-cp2-08-eip.public_ip
+# }
 
 # 5. ec2 인스턴스 id 출력
-output "ec2_instance_id" {
-  value = aws_instance.ai-cp2-08-ec2.id
-}
+# output "ec2_instance_id" {
+#   value = aws_instance.ai-cp2-08-ec2.id
+# }
