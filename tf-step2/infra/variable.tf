@@ -28,3 +28,18 @@ variable "stations" {
 ##########################
 # 값 출력
 ##########################
+output "name" {
+  value = var.name
+}
+output "age" {
+  value = var.age
+}
+output "is_old" {
+  value = var.is_old
+}
+output "books" {
+  value = var.books
+}
+output "stations" {
+  value = var.stations
+}
