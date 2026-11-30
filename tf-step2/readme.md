@@ -287,7 +287,15 @@ terraform -chdir=./tf-step2/count plan
           #-----------------------------------------------
         }
         ```
-
+    - create_before_destroy : 생성 후 삭제한다. 삭제전에 생성한다. (리소스 교체, 무중단 고려)
+        - 약간의 렉은 존재함(서비스 중단)
+        - 예시
+        ```
+          ...
+          lifecycle {
+            create_before_destroy = true
+          }
+        ```
 # workspace (작업 공간)
 
 # state (리소스 상태 조회)
