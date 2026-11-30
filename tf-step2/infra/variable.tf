@@ -24,6 +24,19 @@ variable "stations" {
     B = 100
   }
 }
+##########################
+# *.tfvars
+##########################
+variable "environment" {
+  type = string # 타입 강제화
+  default = "dev"
+  description = "개발환경(dev->prod)"
+}
+variable "instance_count" {
+  type = number # 타입 강제화
+  default = 1
+  description = "생성할 서버 개수"
+}
 
 ##########################
 # 값 출력
@@ -42,4 +55,10 @@ output "books" {
 }
 output "stations" {
   value = var.stations
+}
+output "environment" {
+  value = var.environment
+}
+output "instance_count" {
+  value = var.instance_count
 }

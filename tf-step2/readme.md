@@ -76,5 +76,20 @@ L readme.md
             # 실행
             terraform -chdir=./tf-step2/infra apply
             ```
-
-        - tf 파일에서 중복되는 변수가 있다면 tf에서 커스텀
+        - dev.tfvars 내용 기술
+            - variable.tf에 environment, instance_count 변수 선언
+            - dev.tfvars 내용 기술
+        ```
+        environment    = "prod"
+        instance_count = 4
+        ```
+        - 적용
+        ```
+            # dev.tfvars (특정 환경(개발, 배포, ...)의 변수 값으로 인프라 구성하시오)
+            terraform -chdir=./tf-step2/infra apply -var-file="dev.tfvars"
+            ----
+            ```
+            environment = "prod"    <- 지정한 tfvars의 값이 반영되었음
+            instance_count = 4      <- 지정한 tfvars의 값이 반영되었음
+            ```
+        ```
