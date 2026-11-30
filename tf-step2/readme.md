@@ -255,6 +255,10 @@ L ...
     - 보안 그룹 생성 시 ingress는 반복적으로 발생
     - 구조 동일, 값만 상이한 형태 유용
     - ~/count/main.tf에서 보안 그룹에 적용
+- 확인
+```
+terraform -chdir=./tf-step2/count plan
+```
 
 # depends_on (의존성)
 
