@@ -30,6 +30,7 @@ L readme.md
 ```
 
 # 변수 (varibale)
+- global 유형
 - 타입 -> 값의 형태로 결정
     ```
     string, number, bool, list, map, object
@@ -105,3 +106,22 @@ L readme.md
             ```
 
 # locals
+- tf 내부에서만 사용하는 `상수`, 계산 값등 정의, 외부에서 수정(global) x
+- 태그명, 이름조합, 계산결과등 유용하게 활용
+- 작성 및 실행
+```
+# -auto-approve : yes 생략(무조건 동의) -> 위험함
+terraform -chdir=./tf-step2/infra apply -auto-approve
+----
+local_value = "인프라 자동화-dev-dev" <- 동적 구성
+```
+
+
+# 구조3
+```
+/tf-step2
+L infra
+    L ...
+    L locals.tf : 단독 관리 혹은, 필요한 tf 내부에서 정의 가능함
+L ...
+```
