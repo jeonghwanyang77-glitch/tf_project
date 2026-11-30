@@ -125,3 +125,19 @@ L infra
     L locals.tf : 단독 관리 혹은, 필요한 tf 내부에서 정의 가능함
 L ...
 ```
+
+# function 함수
+
+# for_each (반복)
+
+# count (반복의 수)
+
+# Dynamic (반복)
+
+# depends_on (의존성)
+
+# lifecycle
+
+# workspace (작업 공간)
+
+# state (리소스 상태 조회)
