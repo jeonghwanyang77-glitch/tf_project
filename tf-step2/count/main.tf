@@ -55,8 +55,11 @@ resource "aws_instance" "ai-cp2-08-ec2" {
   vpc_security_group_ids = [
     aws_security_group.ai-cp2-08-sg.id
   ]
+  # 동일 스펙의 ec2를 n개 구성하고 싶다면 count = n
+  count = 2
 }
-resource "aws_eip" "ai-cp2-08-eip" {
-  instance = aws_instance.ai-cp2-08-ec2.id
-  domain   = "vpc"
-}
+# 서울 리전의 쿼터 수 고려하여 배제
+# resource "aws_eip" "ai-cp2-08-eip" {
+#   instance = aws_instance.ai-cp2-08-ec2.id
+#   domain   = "vpc"
+# }
