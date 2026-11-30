@@ -201,6 +201,14 @@ L ...
 
 # count (반복의 수)
 - 같은 내용으로 n개 생성 > 기존 tf 활용 테스트
+- main.tf
+    - ^\s*#.*\r?\n?     : 주석 내용제거
+    - fmt 처리
+    ```
+    terraform -chdir=./tf-step2/count fmt
+    terraform -chdir=./tf-step2/count init
+    terraform -chdir=./tf-step2/count validate
+    ```
 
 # 구조6
 ```
