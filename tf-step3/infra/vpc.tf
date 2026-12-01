@@ -8,7 +8,7 @@ resource "aws_vpc" "ai-cp2-08-vpc" {
   cidr_block = "10.0.0.0/16"
   # 구성상 설정
   enable_dns_hostnames = true
-  enable_dns_support =  true
+  enable_dns_support   = true
 }
 # 2. subnet 생성 (public)
 resource "aws_subnet" "public" {
@@ -44,12 +44,12 @@ resource "aws_route_table" "public" {
   vpc_id = aws_vpc.ai-cp2-08-vpc.id
   # 라우트 정보 (IGW <-> 라우트 테이블 연결)
   route {
-    cidr_block = "0.0.0.0/0"    # 모든 대역폭
+    cidr_block = "0.0.0.0/0"                    # 모든 대역폭
     gateway_id = aws_internet_gateway.public.id # IGW 설정
   }
 }
 # 5. 연결 생성 (퍼블릭 서브넷 -> 라우트 테이블 연결)
 resource "aws_route_table_association" "public" {
-  subnet_id = aws_subnet.public.id
+  subnet_id      = aws_subnet.public.id
   route_table_id = aws_route_table.public.id
 }
