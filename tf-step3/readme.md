@@ -177,7 +177,7 @@ L version.tf
 L provider.tf
 L variable.tf
 L vpc.tf        : vpc 구성
-
+L main.tf       : baisc 브런치
 
 L output.tf
 ```
