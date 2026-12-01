@@ -113,3 +113,15 @@ L vpc.tf        : vpc 구성
 
 L output.tf
 ```
+
+# 인프라 구성
+```
+# 초기화
+terraform -chdir=./tf-step3/infra init
+
+# 포멧팅
+terraform -chdir=./tf-step3/infra fmt
+
+# 유효성
+terraform -chdir=./tf-step3/infra validate
+```
