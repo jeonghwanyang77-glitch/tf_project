@@ -22,7 +22,14 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 }
 # 3. 인터넷 게이트웨이
-
+resource "aws_internet_gateway" "public" {
+  # Name 태그
+  tags = {
+    Name = "ai-cp2-08-igw"
+  }
+  # vpc 설정
+  vpc_id = aws_vpc.ai-cp2-08-vpc.id
+}
 # 4. 라우트 테이블 (igw와 라우트테이블 연결)
 
 # 5. 라우트 테이블과 퍼블릭 서브넷 연결
@@ -37,10 +44,28 @@ resource "aws_subnet" "private" { # 이름 교체
   availability_zone = "ap-northeast-2a"
   # map_public_ip_on_launch = true    # 제외
 }
-# 7. Nat용 EIP
+# 7. Nat용 EIP 단독 생성
+resource "aws_eip" "private" {
+  domain   = "vpc"
+  tags = {
+    Name = "ai-cp2-08-nat-eip"
+  }
+}
+# 8. Nat 게이트웨이 (1회성으로만 실습)
+resource "aws_nat_gateway" "private" {
+  tags = {
+    Name = "ai-cp2-08-nat-gw"
+  }
+  # EIP 할당 (nat에서 직접 연결함)
+  allocation_id = aws_eip.private.id
+  # 서브넷 연결
+  subnet_id = aws_subnet.private.id
+  # 명시적 의존성 표기 -> IGW가 선행적 생성된 후 진행
+  depends_on = [
+    aws_internet_gateway.public
+  ]
 
-# 8. Nat 게이트웨이
-
+}
 # 9. 라우트 테이블 (nat와 라우트테이블 연결)
 
 # 10. 라우트 테이블과 프라이빗 서브넷 연결
