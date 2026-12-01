@@ -54,3 +54,42 @@ Github -> Githb Action : CI / ArgoCD : CD -> ECR/EKS 관여
         - aws 전용 rbs 서비스 사용 -> 생성 시 대략 10분 전후로 소요됨
             - 한번 만들면 재사용으로 활용
     - 향후 쿠버네티스로 대체되는 구조 고려
+
+# 구성도
+- 트래픽 이동 중심 표현
+```
+Internet (외부망, 퍼블릭, 인터넷)
+   │
+Public ALB (EIP, 도메인, 퍼블릿 서브넷)
+   │
+WEB Auto Scaling Group (ASG, 최소 2개 구성, 확장성 조건 명시, 최대 n개)
+├─ WEB EC2 / AZ-a (가용영역-a -> 서브넷 a존)
+└─ WEB EC2 / AZ-c (가용영역-c -> 서브넷 c존)
+   │
+Internal ALB (프라이빗 서브넷, web<->was, 로드밸런싱)
+   │
+WAS Auto Scaling Group
+├─ WAS EC2 / AZ-a
+└─ WAS EC2 / AZ-c
+   │
+RDS MySQL Multi-AZ (고가용성, db 용량이 부족 -> 자동증가 설정-> AWS RDS 자동 처리, 활성화 하면 적용)
+├─ Primary
+└─ Standby
+```
+
+- 네트워크 중심 구조
+```
+ap-northeast-2a               ap-northeast-2c
+───────────────────────────────────────────────
+Public-A                       Public-C
+├─ Public ALB                  ├─ Public ALB
+└─ NAT Gateway-A               └─ NAT Gateway-C
+
+App-Private-A                  App-Private-C
+├─ WEB ASG                     ├─ WEB ASG
+├─ Internal ALB                ├─ Internal ALB
+└─ WAS ASG                     └─ WAS ASG
+
+DB-Private-A                   DB-Private-C
+└─ RDS Primary/Standby         └─ RDS Primary/Standby
+```
