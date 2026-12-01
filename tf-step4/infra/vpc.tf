@@ -83,9 +83,9 @@ resource "aws_nat_gateway" "private" {
 
 }
 # 9. 라우트 테이블 (nat와 라우트테이블 연결)
-resource "aws_route_table" "private" {      # 이름 변경
+resource "aws_route_table" "private" { # 이름 변경
   tags = {
-    Name = "ai-cp2-08-private-rt"           # 이름 변경
+    Name = "ai-cp2-08-private-rt" # 이름 변경
   }
   vpc_id = aws_vpc.ai-cp2-08-vpc.id
   route {
@@ -94,7 +94,7 @@ resource "aws_route_table" "private" {      # 이름 변경
   }
 }
 # 10. 라우트 테이블과 프라이빗 서브넷 연결
-resource "aws_route_table_association" "public" {
+resource "aws_route_table_association" "private" {
   subnet_id      = aws_subnet.private.id
   route_table_id = aws_route_table.private.id
 }
