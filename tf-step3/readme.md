@@ -105,10 +105,10 @@
 # 구조
 ```
 /infra
-L provider.tf
 L version.tf
+L provider.tf
 L variable.tf
-
+L vpc.tf        : vpc 구성
 
 
 L output.tf
