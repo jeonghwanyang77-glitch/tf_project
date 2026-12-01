@@ -64,7 +64,7 @@ resource "aws_security_group" "sg" {
       protocol    = "tcp" # 고정값
       cidr_blocks = ingress.value.cidr
     }
-    
+
   }
   # 아웃바운드
   egress {
@@ -77,10 +77,10 @@ resource "aws_security_group" "sg" {
 # 3. Web -> Was Role 선언, 포트 8000 오픈, 엑세스 가능하도록 규정
 #    특정 보안그룹에 해당 처리가 가능토록 fule 적용
 resource "aws_security_group_rule" "web-to-was" {
-  type = "ingress"
+  type      = "ingress"
   from_port = 8000
-  to_port = 8000
-  protocol = "tcp"
+  to_port   = 8000
+  protocol  = "tcp"
   # 소스 보안그룹
   source_security_group_id = aws_security_group.sg["web"].id
   # 타겟 보안그룹
@@ -89,10 +89,10 @@ resource "aws_security_group_rule" "web-to-was" {
 # 4. Was -> db Role 선언, 포트 3306 오픈, 엑세스 가능하도록 규정
 #    특정 보안그룹에 해당 처리가 가능토록 fule 적용
 resource "aws_security_group_rule" "was-to-db" {
-  type = "ingress"
+  type      = "ingress"
   from_port = 3306
-  to_port = 3306
-  protocol = "tcp"
+  to_port   = 3306
+  protocol  = "tcp"
   # 소스 보안그룹
   source_security_group_id = aws_security_group.sg["was"].id
   # 타겟 보안그룹
