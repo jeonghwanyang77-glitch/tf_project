@@ -20,7 +20,7 @@ resource "aws_subnet" "public" {
   availability_zone       = local.azs[each.key]
   vpc_id                  = aws_vpc.main.id
   cidr_block              = each.value
-  map_public_ip_on_launch = true    # public
+  map_public_ip_on_launch = true # public
   tags = {
     Name = "${local.project}-public-${upper(each.key)}"
   }
@@ -28,10 +28,10 @@ resource "aws_subnet" "public" {
 ## 2-2. private application subnet - web, internal alb, was
 resource "aws_subnet" "app" {
   # 반복 세팅 => cidr블록 n개 준비 -> multi az, tag 순서대로 세팅되게 구성
-  for_each                = local.app_subnets
-  availability_zone       = local.azs[each.key]
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value
+  for_each          = local.app_subnets
+  availability_zone = local.azs[each.key]
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = each.value
   # map_public_ip_on_launch = false    # private(기본값)
   tags = {
     Name = "${local.project}-app-${upper(each.key)}"
@@ -40,10 +40,10 @@ resource "aws_subnet" "app" {
 ## 2-3. private db/rds subnet      - rds/db
 resource "aws_subnet" "db" {
   # 반복 세팅 => cidr블록 n개 준비 -> multi az, tag 순서대로 세팅되게 구성
-  for_each                = local.db_subnets
-  availability_zone       = local.azs[each.key]
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value
+  for_each          = local.db_subnets
+  availability_zone = local.azs[each.key]
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = each.value
   # map_public_ip_on_launch = false    # private(기본값)
   tags = {
     Name = "${local.project}-db-${upper(each.key)}"
