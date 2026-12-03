@@ -120,7 +120,7 @@ resource "aws_route_table_association" "public" {
 #     RDS 인스턴스는 1개만 사용, 서브넷 2개 사용한다면
 #     a존의 was와 c존의 was는 각각 rds에 접속 가능(쿼리 가능) 해야함
 resource "aws_route_table" "db" {
-  vpc_id   = aws_vpc.main.id
+  vpc_id = aws_vpc.main.id
   tags = {
     Name = "${local.project}-db-rt"
   }
