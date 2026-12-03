@@ -77,20 +77,24 @@ RDS MySQL Multi-AZ (고가용성, db 용량이 부족 -> 자동증가 설정 -> 
 └─ Standby
 ```
 
-- 네트워크 중심 구조 -> 멀티 AZ 고려 설계
+- 네트워크 중심 구조 -> `멀티 AZ 고려 설계`
 ```
+vpc : 10.0.0.0/16
 ap-northeast-2a               ap-northeast-2c
 ───────────────────────────────────────────────
 Public-A                       Public-C
+   (10.0.1.0/24)                  (10.0.2.0/24)
 ├─ Public ALB                  ├─ Public ALB
 └─ (-)NAT Gateway-A            └─ (-)NAT Gateway-C
 
 App-Private-A                  App-Private-C
+   (10.0.11.0/24)                 (10.0.12.0/24)
 ├─ WEB ASG                     ├─ WEB ASG
 ├─ Internal ALB                ├─ Internal ALB
 └─ WAS ASG                     └─ WAS ASG
 
 DB-Private-A                   DB-Private-C
+   (10.0.21.0/24)                 (10.0.22.0/24)
 └─ RDS Primary/Standby         └─ RDS Primary/Standby
 ```
 
