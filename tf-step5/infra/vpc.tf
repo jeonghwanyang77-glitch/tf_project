@@ -16,14 +16,13 @@ resource "aws_vpc" "main" {
 ## 2-1. public alb/nat(x) subnet   - alb, nat gateway(x)
 resource "aws_subnet" "public" {
   # 반복 세팅 => cidr블록 n개 준비 -> multi az, tag 순서대로 세팅되게 구성
-  availability_zone       = local.azs[]
-
-  vpc_id                  = aws_vpc.ai-cp2-08-vpc.id
-  cidr_block              = "10.0.1.0/24"
-  
+  for_each                = local.public_subnets
+  availability_zone       = local.azs[each.key]
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = each.value
   map_public_ip_on_launch = true
   tags = {
-    Name = "${local.project}-public-subnet"
+    Name = "${local.project}-public-${upper(each.key)}"
   }
 }
 ## 2-2. private application subnet - web, internal alb, was
