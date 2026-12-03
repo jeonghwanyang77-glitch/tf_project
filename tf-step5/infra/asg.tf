@@ -24,7 +24,7 @@ resource "aws_autoscaling_group" "web" {
   # asg에서 ec2 구성 -> 런치 템플릿 활용 -> 필요시 찍어내듯이 구성
   launch_template {
     # 템플릿 참조 구성
-    id      = 템플릿리소스의id
+    id      = aws_launch_template.web.id
     version = "$Latest"
   }
 }
