@@ -13,7 +13,7 @@ resource "aws_lb" "public" {
   # 반복문을 이용하여 표기 -> 전체는 []로 감싸서 자료구조 맞춤
   subnets = [for subnet in aws_subnet.public : subnet.id]
   tags = {
-    Name = "${local.project}-public-ALB"
+    Name = "${local.project}-p-ALB"
   }
 }
 
@@ -74,7 +74,7 @@ resource "aws_lb" "internal" {
   # 반복문을 이용하여 표기 -> 전체는 []로 감싸서 자료구조 맞춤
   subnets = [for subnet in aws_subnet.app : subnet.id]
   tags = {
-    Name = "${local.project}-internal-ALB"
+    Name = "${local.project}-i-ALB"
   }
 }
 
