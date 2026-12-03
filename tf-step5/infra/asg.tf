@@ -29,15 +29,15 @@ resource "aws_autoscaling_group" "web" {
   }
 }
 
-resource "aws_autoscaling_group" "was" {
-  name = "${local.project}-was-asg"
-}
+# resource "aws_autoscaling_group" "was" {
+#   name = "${local.project}-was-asg"
+# }
 
-# 2. 증감 조건 -> CPU 측정등 각각 생성
-resource "aws_autoscaling_policy" "web_cpu" {
+# # 2. 증감 조건 -> CPU 측정등 각각 생성
+# resource "aws_autoscaling_policy" "web_cpu" {
 
-}
+# }
 
-resource "aws_autoscaling_policy" "was_cpu" {
+# resource "aws_autoscaling_policy" "was_cpu" {
 
-}
+# }
