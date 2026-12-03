@@ -97,7 +97,7 @@ App-Private-A                  App-Private-C
 
 DB-Private-A                   DB-Private-C
    (10.0.21.0/24)                 (10.0.22.0/24)
-└─ RDS Primary/Standby         └─ RDS Primary/Standby
+           └─ RDS Primary/Standby....ㅣ
 ```
 
 # 인프라 코드 : [v]:완료, [*]:작성중
