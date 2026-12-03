@@ -93,3 +93,13 @@ App-Private-A                  App-Private-C
 DB-Private-A                   DB-Private-C
 └─ RDS Primary/Standby         └─ RDS Primary/Standby
 ```
+
+# 인프라 코드
+```
+/tf-step5
+L infra
+    L version.tf    : 복사, tf 버전(tf-step4)
+    L provider.tf   : 복사, aws 리전(tf-step4)
+    L variables.tf  : 복사 후 수정, 변수 정의(tf-step4)
+    L locals.tf     : 신규, 반복 값 세팅
+```
