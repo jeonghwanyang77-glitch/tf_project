@@ -77,9 +77,43 @@ resource "aws_route_table_association" "public" {
 }
 
 # 6. (x) eip
+resource "aws_eip" "nat" {
+  for_each = local.azs # a존, c존 각각 ip할당
+  domain   = "vpc"
+  tags = {
+    Name = "${local.project}-nat-eip-${upper(each.key)}"
+  }
+}
 # 7. (x) nat gateway
+resource "aws_nat_gateway" "nat" {
+  for_each      = local.azs # a존, c존 각각 nat할당
+  allocation_id = aws_eip.nat[each.key].id
+  subnet_id     = aws_subnet.public[each.key].id
+  depends_on = [
+    aws_internet_gateway.public
+  ]
+  tags = {
+    Name = "${local.project}-nat-gw-${upper(each.key)}"
+  }
+}
 # 8. private route table - nat (x), was는 ok
+resource "aws_route_table" "app" {
+  for_each = local.azs
+  vpc_id   = aws_vpc.main.id
+  # az별로 라우트테이블과 nat 연결
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_nat_gateway.nat[each.key].id
+  }
+  tags = {
+    Name = "${local.project}-private-rt-${upper(each.key)}"
+  }
+}
 # 9. private route table association
-
+resource "aws_route_table_association" "private" {
+  for_each       = aws_subnet.app
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.app[each.value].id
+}
 # 10. private route table - rds/db
 # 11. private route table association
