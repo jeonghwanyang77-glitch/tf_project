@@ -116,6 +116,7 @@ L infra
     L [*]launch_template.tf  : ec2 구성
     L [v]data.tf             : 데이터 조회 전용
     L [v]iam.tf              : 권한, 역할, 정책, 프로필 등 구성 용도
+    L userdata-web.sh.tftpl  : web용 ec2에 인스턴스 생성 후 즉시 실행될 쉘스크립트 (ci/cd 없어서 대체한 것)
 
 
 
