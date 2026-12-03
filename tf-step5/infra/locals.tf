@@ -10,4 +10,10 @@ locals {
     Environment = var.environment
     ManageBy    = "Terraform"
   }
+  # 서울 리전에 2개 가용영역(a, c) 사용
+  azs = {
+    a = "${var.region}a"
+    c = "${var.region}c"
+  }
+  # vpc cidr 추후 추가
 }
