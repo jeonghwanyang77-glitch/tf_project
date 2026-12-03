@@ -60,6 +60,8 @@ Github -> Githb Action : CI / ArgoCD : CD -> ECR/EKS 관여
 ```
 Internet (외부망, 퍼블릭, 인터넷)
    │
+  IGW    (인터넷 게이트웨이) -> 멀티 az 설정
+   │
 Public ALB (EIP, 도메인, 퍼블릿 서브넷)
    │
 WEB Auto Scaling Group (ASG, 최소 2개 구성, 확장성 조건 명시, 최대 n개)

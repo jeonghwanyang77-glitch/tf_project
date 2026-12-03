@@ -51,8 +51,30 @@ resource "aws_subnet" "db" {
 }
 
 # 3. public igw
+resource "aws_internet_gateway" "public" {
+  vpc_id = aws_vpc.main.id
+  tags = {
+    Name = "${local.project}-igw"
+  }
+}
 # 4. public route table
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.public.id
+  }
+  tags = {
+    Name = "${local.project}-public-rt"
+  }
+}
 # 5. public route table association
+resource "aws_route_table_association" "public" {
+  # 퍼블릭 서브넷이 az 지원으로 2개로 변경되었음 -> 대응
+  for_each       = aws_subnet.public # 동적으로 2개 생성
+  subnet_id      = each.value.id     # 서브넷은 각각(a, c)
+  route_table_id = aws_route_table.public.id
+}
 
 # 6. (x) eip
 # 7. (x) nat gateway
