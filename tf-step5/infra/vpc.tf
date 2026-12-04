@@ -84,7 +84,8 @@ resource "aws_route_table_association" "public" {
 #     Name = "${local.project}-nat-eip-${upper(each.key)}"
 #   }
 # }
-# # 7. (x) nat gateway
+# # 7. (x) nat gateway 해당부분을 주석처리하면 dns으로 접속할 때 bad gateway발생
+# app-private 상태인데 install을 하려면 nat gateway가 필요하기 때문
 # resource "aws_nat_gateway" "nat" {
 #   for_each      = local.azs # a존, c존 각각 nat할당
 #   allocation_id = aws_eip.nat[each.key].id
