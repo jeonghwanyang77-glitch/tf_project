@@ -4,6 +4,15 @@
 # - 비번을 AWS Secrets Manager 사용하여 관리
 ############################################
 
+# db 전용 서브넷 그룹
+resource "aws_db_subnet_group" "mysql" {
+  name       = "${local.project}-db-subnet-group"
+  subnet_ids = [ for subnet in aws_subnet.db: subnet.id ]
+  tags       = {
+    Name = "${local.project}-DB-SUBNET-GROUP"
+  }
+}
+
 # db 인스턴스 생성
 resource "aws_db_instance" "mysql" {
   # 다른 인스턴스와 구분 값
@@ -32,8 +41,31 @@ resource "aws_db_instance" "mysql" {
   manage_master_user_password = true
 
   # db의 위치 => vpc, 시크릿그룹, 서브넷, multi-az
+  # AZ-a : primary mysql (운영용)
+  # AZ-c : standby mysql (장애 시 대응용)
+  multi_az = true
+  # 퍼블릭 IP 설정 -> 인터넷 외부에서 엑세스 x
+  publicly_accessible = false
+  # 서브넷 그룹
+  db_subnet_group_name = aws_db_subnet_group.mysql.name
+  # 보안 그룹
+  vpc_security_group_ids = [ aws_security_group.rds.id ]
+  # 백업 기간 지정
+  backup_retention_period = 7
+  # 백업 수행시간, UTC 시간 기준, 한국 시 +9시간 필요(타임존 세팅, 더해서 계산)
+  backup_window = "18:00-19:00"
+  # RDS 패치 시간
+  maintenance_window = "sun:19:00-sun:20:00"
 
   # 삭제 방지 등
+  deletion_protection = false # 방지 안함 (현재는 IaC에 의해 생성되는 인프라와 라이프사이클 같이 진행)
+  # 삭제 시 스냅샷 최종 운영
+  skip_final_snapshot = true  # 스냅샷 안함
+  # rds의 변경사항 발생 시 즉시 반영
+  apply_immediately = true
 
   # 태그
+  tags = {
+    Name = "${local.project}-rds-mysql"
+  }
 }
