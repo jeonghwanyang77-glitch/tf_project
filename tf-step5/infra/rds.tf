@@ -7,8 +7,8 @@
 # db 전용 서브넷 그룹
 resource "aws_db_subnet_group" "mysql" {
   name       = "${local.project}-db-subnet-group"
-  subnet_ids = [ for subnet in aws_subnet.db: subnet.id ]
-  tags       = {
+  subnet_ids = [for subnet in aws_subnet.db : subnet.id]
+  tags = {
     Name = "${local.project}-DB-SUBNET-GROUP"
   }
 }
@@ -49,7 +49,7 @@ resource "aws_db_instance" "mysql" {
   # 서브넷 그룹
   db_subnet_group_name = aws_db_subnet_group.mysql.name
   # 보안 그룹
-  vpc_security_group_ids = [ aws_security_group.rds.id ]
+  vpc_security_group_ids = [aws_security_group.rds.id]
   # 백업 기간 지정
   backup_retention_period = 7
   # 백업 수행시간, UTC 시간 기준, 한국 시 +9시간 필요(타임존 세팅, 더해서 계산)
@@ -60,7 +60,7 @@ resource "aws_db_instance" "mysql" {
   # 삭제 방지 등
   deletion_protection = false # 방지 안함 (현재는 IaC에 의해 생성되는 인프라와 라이프사이클 같이 진행)
   # 삭제 시 스냅샷 최종 운영
-  skip_final_snapshot = true  # 스냅샷 안함
+  skip_final_snapshot = true # 스냅샷 안함
   # rds의 변경사항 발생 시 즉시 반영
   apply_immediately = true
 
