@@ -119,6 +119,14 @@ resource "aws_autoscaling_policy" "web_cpu" {
   }
 }
 
-# resource "aws_autoscaling_policy" "was_cpu" {
-
-# }
+resource "aws_autoscaling_policy" "was_cpu" {
+  name                   = "${local.project}-was-cpu-50"
+  autoscaling_group_name = aws_autoscaling_group.was.name
+  policy_type            = "TargetTrackingScaling"
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+    target_value = 50
+  }
+}
