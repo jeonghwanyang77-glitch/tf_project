@@ -103,19 +103,20 @@ L infra                     : 인프라 구성
     L 04_providers.tf       : aws, 리전, 공용태그
     L 05_vpc.tf             : vpc, subnet, igw. nat(x), route table
     L 06_iam.tf             : eks cluster role, auto mode role 구성
-    L 07_logging.tf         : eks 컨트롤 plane -> 발생 로그 -> cloud watch
-    L 08_eks.tf             : 쿠버네티스 구성, Auto mode 기반
+    L *07_logging.tf        : eks 컨트롤 plane -> 발생 로그 -> cloud watch
+    L *08_eks.tf            : 쿠버네티스 구성, Auto mode 기반
     L 09_security.tf        : 보안그룹
-    L 10_ecr.tf             : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
+    L *10_ecr.tf            : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
     L 11_rds.tf             : mysql, secret manager
     L 12_output.tf          : 접속 정보, 기타 정보 출력 -> 스크립트파일이 사용
     L terraform.tfvars
 L k8s                       : 쿠버네티스 구성
     L app.yaml.tpl            : 인프라 구성 후 참조할 리소스를 전달하기 위한 용도
     (탬플릿) -> yaml에 전달되어 구성 완료됨
-L 스크립트파일(bat|sh)       : 인프라 구성, 이미지 구성 등 연계 작업용, 리소스 접속 정보 등, 시작 ~> 끝까지 전체 구성 담당
+L scripts
     L apply-all.bat
     L apply-all.sh
     L destroy-all.bat
     L destroy-all.sh
+    : 인프라 구성, 이미지 구성 등 연계 작업용, 리소스 접속 정보 등, 시작 ~> 끝까지 전체 구성 담당
 ```
