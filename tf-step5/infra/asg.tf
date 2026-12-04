@@ -62,9 +62,42 @@ resource "aws_autoscaling_group" "web" {
   }
 }
 
-# resource "aws_autoscaling_group" "was" {
-#   name = "${local.project}-was-asg"
-# }
+resource "aws_autoscaling_group" "was" {
+  name = "${local.project}-was-asg"
+  min_size = 2
+  max_size = 4
+  desired_capacity = var.was_desired_capacity
+
+  vpc_zone_identifier = [for subnet in aws_subnet.app : subnet.id]
+  target_group_arns = [aws_lb_target_group.was.arn]
+  health_check_type = "ELB"
+  health_check_grace_period = 240 # 백엔드 실체 -> 로드 속도가 소요될 가능성이 큼, 보수적으로 더 크게 잡음
+
+  launch_template {
+    id      = aws_launch_template.was.id
+    version = "$Latest"
+  }
+
+  instance_refresh {
+    strategy = "Rolling"
+
+    preferences {
+      min_healthy_percentage = 50
+    }
+  }
+
+  dynamic "tag" {
+    for_each = merge(local.common_tags, {
+      Name = "${local.project}-ASG-WAS"
+      Tier = "was"
+    })
+    content {
+      key   = tag.key
+      value = tag.value
+      propagate_at_launch = true
+    }
+  }
+}
 
 # # 2. 증감 조건 -> CPU 측정등 각각 생성
 # resource "aws_autoscaling_policy" "web_cpu" {
