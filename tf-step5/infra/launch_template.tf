@@ -21,7 +21,7 @@ resource "aws_launch_template" "web" {
   # 태그
   tag_specifications {
     resource_type = "instance"
-    # 기존 태그 + 커스텀 내용 병ㅎ바하여 태그로 재구성
+    # 기존 태그 + 커스텀 내용 병합하여 태그로 재구성
     tags = merge(local.common_tags, {
       Name = "${local.project}-WEB"
       Tier = "web"

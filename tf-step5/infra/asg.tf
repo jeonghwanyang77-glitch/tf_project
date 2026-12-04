@@ -18,7 +18,8 @@ resource "aws_autoscaling_group" "web" {
   target_group_arns = [aws_lb_target_group.web.arn]
   # 해시 체크 타입 => ELB 지정
   health_check_type = "ELB" # 탄력적 부하 분산 서비스
-  # ec2 서버 구성된 후 서비스를 즉시 안될 수 있음 -> 헬스 체크는 실패할 수 있음 -> 최초 구정/업데이트 등 이슈 -> 특정 시간까지 정상 간수
+  # ec2 서버 구성된 후 서비스를 즉시 안될 수 있음 -> 헬스 체크는 실패할 수 있음
+  # -> 최초 구정/업데이트 등 이슈 -> 특정 시간까지 정상 간수
   health_check_grace_period = 180 # 설정 값
 
   # asg에서 ec2 구성 -> 런치 템플릿 활용 -> 필요시 찍어내듯이 구성
