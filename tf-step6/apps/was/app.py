@@ -6,7 +6,7 @@ import pymysql
 from fastapi import FastAPI, HTTPException
 
 # 2. FastAPI 객체 생성
-app = FastAPI(title="DE-AI-25 EKS Auto Mode WAS", version="1.0.0-auto")
+app = FastAPI(title="EKS Auto Mode WAS", version="1.0.0-auto")
 
 # 3. 일반 커스텀 함수
 def required_env(name: str) -> str:
@@ -16,6 +16,7 @@ def required_env(name: str) -> str:
     return value
 
 def db_connection():
+    # DB HOST, DB_PORT, ... 등은 인프라 구성 후 출력값을 획득 -> 스크립트 전달 -> 이미지 구성 시 주입
     return pymysql.connect(
         host=required_env("DB_HOST"),
         port=int(os.getenv("DB_PORT", "3306")),
@@ -31,6 +32,7 @@ def db_connection():
 
 # 4. 라우팅 함수
 # was pod의 생존여부/정상가동여부 체킹용도 -> 응답코드 200임
+# pod의 응답이 여러차례, 특정 시간동안 (<-정책) 없으면 pod 교체함
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
