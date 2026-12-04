@@ -28,6 +28,38 @@ resource "aws_autoscaling_group" "web" {
     id      = aws_launch_template.web.id
     version = "$Latest"
   }
+
+  # ec2가 내용이 변경되거나, 버전이 변경되는 등 -> 실제 이슈가 발생한다면
+  instance_refresh {
+    # 이슈가 발생 -> 순차적 처리 -> (1개 생성 -> 1개 삭제)
+    strategy = "Rolling"
+
+    # 순차 교체 세부 조건
+    preferences {
+      # 최고 50% 성능 유지(기준 제시)
+      min_healthy_percentage = 50 # 설정 값
+    }
+  }
+
+  # 태그
+  dynamic "tag" {
+    # 반복 내용이 추가된 (key-value 세트가 기존 3개에서 +2개 추가됨)
+    # Map의 요소만큼 반복하라, merge()를 통해서 요소의 수가 3 => 5로 중가
+    # 일반 리소스에서 for_each 사용 시 => 변수명은 each로 고정됨 => dynamic "tag"로 사용 => 변수명은 tag가 됌
+    # dynamic에서 for_each 사용 시 블록 이름은 기존 변수명으로 사용됨
+    for_each = merge(local.common_tags, {
+      Name = "${local.project}-ASG-WEB"
+      Tier = "web"
+    })
+    # 반복 생성한 블록의 내부 내용 기술
+    content {
+      # 현재 반복중인 Map key, value
+      key   = tag.key
+      value = tag.value
+      # ASG가 생성하는 ec2에도 해당 태그로 적용할지 경정 요소
+      propagate_at_launch = true
+    }
+  }
 }
 
 # resource "aws_autoscaling_group" "was" {
