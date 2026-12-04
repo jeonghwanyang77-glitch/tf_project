@@ -63,14 +63,14 @@ resource "aws_autoscaling_group" "web" {
 }
 
 resource "aws_autoscaling_group" "was" {
-  name = "${local.project}-was-asg"
-  min_size = 2
-  max_size = 4
+  name             = "${local.project}-was-asg"
+  min_size         = 2
+  max_size         = 4
   desired_capacity = var.was_desired_capacity
 
-  vpc_zone_identifier = [for subnet in aws_subnet.app : subnet.id]
-  target_group_arns = [aws_lb_target_group.was.arn]
-  health_check_type = "ELB"
+  vpc_zone_identifier       = [for subnet in aws_subnet.app : subnet.id]
+  target_group_arns         = [aws_lb_target_group.was.arn]
+  health_check_type         = "ELB"
   health_check_grace_period = 240 # 백엔드 실체 -> 로드 속도가 소요될 가능성이 큼, 보수적으로 더 크게 잡음
 
   launch_template {
@@ -92,8 +92,8 @@ resource "aws_autoscaling_group" "was" {
       Tier = "was"
     })
     content {
-      key   = tag.key
-      value = tag.value
+      key                 = tag.key
+      value               = tag.value
       propagate_at_launch = true
     }
   }

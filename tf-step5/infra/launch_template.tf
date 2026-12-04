@@ -5,7 +5,7 @@ resource "aws_launch_template" "web" {
   name_prefix            = "${local.project}-web-"      # 고정이름-해시값 (수시로 증감을 해도 충돌 x)
   image_id               = data.aws_ami.amazon_linux.id # AMI 리소스 조회하여 적용
   instance_type          = var.instance_type            # 인스턴스 유형
-  vpc_security_group_ids = [aws_security_group.web.id]  # 보안그룹
+  vpc_security_group_ids = [ aws_security_group.web.id ]# 보안그룹
 
   # ec2 인스턴스에 접속하는 방식 SSM접속 지정 (pem x) -> iam.tf
   iam_instance_profile {
@@ -36,6 +36,32 @@ resource "aws_launch_template" "web" {
 ################################################
 # was ec2 -> ASG에 의해 초기구성/ec2 증가 시 사용
 ################################################
-# resource "aws_launch_template" "was" {
+resource "aws_launch_template" "was" {
+  name_prefix            = "${local.project}-was-"
+  image_id               = data.aws_ami.amazon_linux.id
+  instance_type          = var.instance_type
+  vpc_security_group_ids = [ aws_security_group.was.id ]
 
-# }
+  iam_instance_profile {
+    name = aws_iam_instance_profile.ec2_ssm.name
+  }
+  user_data = base64encode(templatefile("${path.module}/userdata-was.sh.tftpl",
+    { 
+      # rds 서비스 통해서 동적으로 생성된 db의 정보 전달
+      db_host = 
+      db_port =
+      db_name =
+      db_user =
+    }
+  ))
+  tag_specifications {
+    resource_type = "instance"
+    tags = merge(local.common_tags, {
+      Name = "${local.project}-WAS"
+      Tier = "was"
+    })
+  }
+  lifecycle {
+    create_before_destroy = true
+  }
+}
