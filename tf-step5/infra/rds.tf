@@ -6,7 +6,7 @@
 
 # db 전용 서브넷 그룹
 resource "aws_db_subnet_group" "mysql" {
-  name       = "${local.project}-db-subnet-group"
+  name       = "${lower(local.project)}-db-subnet-group"
   subnet_ids = [for subnet in aws_subnet.db : subnet.id]
   tags = {
     Name = "${local.project}-DB-SUBNET-GROUP"
@@ -16,7 +16,7 @@ resource "aws_db_subnet_group" "mysql" {
 # db 인스턴스 생성
 resource "aws_db_instance" "mysql" {
   # 다른 인스턴스와 구분 값
-  identifier = "${local.project}-mysql"
+  identifier = "${lower(local.project)}-mysql"
 
   # 엔진
   engine = "mysql"
