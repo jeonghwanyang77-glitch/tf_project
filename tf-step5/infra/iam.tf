@@ -13,7 +13,7 @@ data "aws_iam_policy_document" "ec2_assume" {
     # ec2 조회
     principals {
       type        = "service"
-      identifiers = ["ec2.amazon.com"] # s3.amazon.com => 서비스명.amazon.com
+      identifiers = ["ec2.amazonaws.com"] # s3.amazon.com => 서비스명.amazon.com
     }
   }
 }
@@ -21,7 +21,7 @@ data "aws_iam_policy_document" "ec2_assume" {
 # 2. role 생성
 resource "aws_iam_role" "ec2_role" {
   # 역할명(고유해야함 -> 본인 번호 개입)
-  name = "${local.project}-ec2.ssm-role"
+  name = "${local.project}-ec2-ssm-role"
   # json형태로 제공
   assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
