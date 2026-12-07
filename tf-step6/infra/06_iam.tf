@@ -8,7 +8,7 @@
 # 1. aws_iam_policy_document 정책 조회(data)
 data "aws_iam_policy_document" "eks_cluster" {
   statement {
-    effect  = "Allow" # 허가
+    effect = "Allow" # 허가
     actions = [
       # EKS 서비스가 해당 Role을 인수하여 이 Role에 부여된 권한을 사용하도록 허용
       "sts:AssumeRole",
@@ -33,7 +33,7 @@ resource "aws_iam_role" "eks_cluster" {
 # 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
 # 
 resource "aws_iam_role_policy_attachment" "eks_cluster" {
-  
+
 }
 
 # EKS Auto Mode
@@ -41,7 +41,7 @@ resource "aws_iam_role_policy_attachment" "eks_cluster" {
 # 1. aws_iam_policy_document 정책 조회(data)
 data "aws_iam_policy_document" "eks_auto_mode" {
   statement {
-    effect  = "Allow" # 허가
+    effect = "Allow" # 허가
     actions = [
       "sts:AssumeRole",
       #"sts:TagSession"
@@ -62,5 +62,5 @@ resource "aws_iam_role" "eks_auto_mode" {
 }
 # 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
 resource "aws_iam_role_policy_attachment" "eks_auto_mode" {
-  
+
 }

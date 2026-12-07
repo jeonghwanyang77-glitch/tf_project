@@ -102,7 +102,7 @@ L infra                     : 인프라 구성
     L [v]03_locals.tf          : 반복, 상수, 공용
     L [v]04_providers.tf       : aws, 리전, 공용태그
     L [v]05_vpc.tf             : vpc, subnet, igw. nat(x), route table
-    
+
     L 06_iam.tf             : eks cluster role, auto mode role 구성
     L *07_logging.tf        : eks 컨트롤 plane -> 발생 로그 -> cloud watch
     L *08_eks.tf            : 쿠버네티스 구성, Auto mode 기반
@@ -180,4 +180,16 @@ terraform -chdir=./tf-step6/infra init
 terraform -chdir=./tf-step6/infra fmt
 terraform -chdir=./tf-step6/infra validate
 terraform -chdir=./tf-step6/infra plan
+```
+
+# iam 추가되는 권한
+```
+AmazonEKSClusterPolicy
+AmazonEKSComputePolicy
+AmazonEKSBlockStoragePolicyV2
+AmazonEKSLoadBalancingPolicy
+AmazonEKSNetworkingPolicy
+
+AmazonEKSWorkerNodeMinimalPolicy
+AmazonEC2ContainerRegistryPullOnly
 ```
