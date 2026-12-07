@@ -130,7 +130,7 @@ L scripts
         - Pod 내부에 컨테이너가 존재하므로, 컨테이너를 교체하는 것과 같은 맥락
     - 빠른 확장
         - HPA가 트래픽, 자원 사용량 고려 => `Pod 개수를 조절`
-            - AWS 오토 스케일링 그룹과 유사
+            - AWS 오토 스케일링 그룹과 정책 유사
     - 서비스 연결 단순화(트래픽 이동)
         - web pod 앞에 web service라는 고정 이름으로 접근
             - pod가 생성, 삭제 -> ip가 변경되더라도 web service 앞에서 커버하여 전달
@@ -150,3 +150,22 @@ L scripts
         - 이미지 빌드, 배포 등 전자동화 가능
     - 서비스 확장
         - web/was, db 1차 구성 => ci/cd를 연계 => 모니터링 기능 추가 : 동일한 방식으로 관리됨
+
+# 절차
+```
+1. kubectl 설치 > C:\terraform\kubectl.exe (path 자동 설정됨 ※테라폼 설치 때 환경설정 경로와 같은 곳)
+```
+    # 윈도우
+    https://dl.k8s.io/release/v1.37.0/bin/windows/amd64/kubectl.exe
+```
+    - kubernetes control
+    - 클러스터 관리, 제어하기 위한 CLI 도구
+    - pod/컨테이너 배포, 리소스 생성/삭제, 상태 조회 로그 확인 등 (외부에서 가능)
+        ```
+            kubectl -> internet -> alb -> ingress -> api server(컨트롤플레인 소속) -> ...
+        ```
+    - 현재 스크립트에 명령어에 따른 작업들이 배치되어 있음
+
+2. 테라폼을 이용하여서 인프라 구성
+3. 쿠버네티스 관련 app.yaml.tpl 작성
+```
