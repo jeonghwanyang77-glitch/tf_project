@@ -25,7 +25,10 @@ data "aws_iam_policy_document" "eks_cluster" {
 }
 # 2. aws_iam_role 역활 생성(resource)
 resource "aws_iam_role" "eks_cluster" {
-  
+  # role 이름(고유)
+  name = "${local.cluster_name}-cluster-role"
+  # 조회 후 반영
+  assume_role_policy = data.aws_iam_policy_document.eks_cluster.json
 }
 # 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
 resource "aws_iam_role_policy_attachment" "eks_cluster" {
@@ -51,7 +54,10 @@ data "aws_iam_policy_document" "eks_auto_mode" {
 }
 # 2. aws_iam_role 역활 생성(resource)
 resource "aws_iam_role" "eks_auto_mode" {
-  
+  # role 이름(고유)
+  name = "${local.cluster_name}-cluster-role"
+  # 조회 후 반영
+  assume_role_policy = data.aws_iam_policy_document.eks_auto_mode.json
 }
 # 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
 resource "aws_iam_role_policy_attachment" "eks_auto_mode" {
