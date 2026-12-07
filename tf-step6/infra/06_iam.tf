@@ -31,6 +31,7 @@ resource "aws_iam_role" "eks_cluster" {
   assume_role_policy = data.aws_iam_policy_document.eks_cluster.json
 }
 # 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
+# 
 resource "aws_iam_role_policy_attachment" "eks_cluster" {
   
 }
