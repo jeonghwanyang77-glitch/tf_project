@@ -44,8 +44,11 @@ resource "aws_subnet" "app" {
   availability_zone       = each.value.az
   vpc_id                  = aws_vpc.main.id
   cidr_block              = each.value.cidr
+  map_public_ip_on_launch = false
   tags = {
     Name = "${local.cluster_name}-app-${upper(each.key)}"
+    # 커스텀 표시 -> 쿠버네티스 식별
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
@@ -55,8 +58,11 @@ resource "aws_subnet" "db" {
   availability_zone       = each.value.az
   vpc_id                  = aws_vpc.main.id
   cidr_block              = each.value.cidr
+  map_public_ip_on_launch = false
   tags = {
     Name = "${local.cluster_name}-db-${upper(each.key)}"
+    # 커스텀 표시 -> 쿠버네티스 식별
+    "kubernetes.io/role/internal-elb" = "1"
   }
 }
 
