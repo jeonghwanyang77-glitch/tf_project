@@ -25,7 +25,15 @@ resource "aws_eks_cluster" "main" {
 
   # EKS Auto Mode compute 설정
   compute_config {
-
+    # 오토 모드에서 ec2(노드)를 자동 관리하는 기능
+    enabled = true
+    # 노드 구성 => 노드 풀에서 가져와서 구성하겠다
+    node_pools = [
+      "general-purpose", # [v] web, was등 pod를 실행하는 용도의 node
+      "system"           # 중요한 시스템 pod용
+    ]
+    # 오토 모드가 노드 풀의 타입에 맞춰서 용도에 맞는 node를 생성하는 역활
+    node_role_arn = aws_iam_role.eks_auto_mode.arn
   }
 
   # 쿠버네티스 네트워크 설정
