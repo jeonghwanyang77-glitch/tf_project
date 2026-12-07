@@ -99,8 +99,8 @@ L apps                      : 컨테이너를 구성하는 이미지 작성용
 L infra                     : 인프라 구성
     L [v]01_versions.tf        : 버전
     L [*]02_variables.tf       : 변수(필요 시 외부 입력처리)
-    L [*]03_locals.tf          : 반복, 상수, 공용
-    L 04_providers.tf       : aws, 리전, 공용태그
+    L [v]03_locals.tf          : 반복, 상수, 공용
+    L [v]04_providers.tf       : aws, 리전, 공용태그
     L 05_vpc.tf             : vpc, subnet, igw. nat(x), route table
     L 06_iam.tf             : eks cluster role, auto mode role 구성
     L *07_logging.tf        : eks 컨트롤 plane -> 발생 로그 -> cloud watch
