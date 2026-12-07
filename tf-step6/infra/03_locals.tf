@@ -8,9 +8,9 @@ locals {
   az_keys = ["a", "c"]
   # 퍼블릭 subnet의 az와 cidr블럭 구성 (반복)
   public_subnets = {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zone[index]
-        cidr = var.public_subnet_cidr[index]
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zone[index]
+      cidr = var.public_subnet_cidr[index]
     }
   }
   # 출력 값
@@ -23,17 +23,17 @@ locals {
   #  }
   # app 서브넷
   app_subnets = {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zone[index]
-        cidr = var.app_subnet_cidr[index]
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zone[index]
+      cidr = var.app_subnet_cidr[index]
     }
   }
 
   # db 서브넷
   db_subnets = {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zone[index]
-        cidr = var.db_subnet_cidr[index]
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zone[index]
+      cidr = var.db_subnet_cidr[index]
     }
   }
 

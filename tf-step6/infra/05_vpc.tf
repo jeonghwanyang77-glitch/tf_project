@@ -71,18 +71,19 @@ resource "aws_subnet" "db" {
 # ───────────────────────────
 # eip
 resource "aws_eip" "nat" {
-  for_each = local.az_keys
-  domain   = "vpc"
+  for_each   = aws_subnet.public
+  domain     = "vpc"
+  depends_on = [aws_internet_gateway.public]
   tags = {
     Name = "${local.cluster_name}-nat-eip-${upper(each.key)}"
   }
 }
 
 resource "aws_nat_gateway" "nat" {
-  for_each      = local.az_keys
+  for_each      = aws_subnet.public
   allocation_id = aws_eip.nat[each.key].id
-  subnet_id     = aws_subnet.public[each.key].id
-  depends_on = [aws_internet_gateway.public]
+  subnet_id     = each.value.id
+  depends_on    = [aws_internet_gateway.public]
   tags = {
     Name = "${local.cluster_name}-nat-gw-${upper(each.key)}"
   }
@@ -102,7 +103,7 @@ resource "aws_route_table" "public" {
     Name = "${local.cluster_name}-public-rt"
   }
 }
-
+# public association
 resource "aws_route_table_association" "public" {
   for_each       = aws_subnet.public
   subnet_id      = each.value.id
@@ -111,7 +112,7 @@ resource "aws_route_table_association" "public" {
 
 # private app
 resource "aws_route_table" "app" {
-  for_each = local.az_keys
+  for_each = aws_subnet.app
   vpc_id   = aws_vpc.main.id
   route {
     cidr_block = "0.0.0.0/0"
@@ -130,15 +131,15 @@ resource "aws_route_table_association" "private" {
 
 # private db
 resource "aws_route_table" "db" {
-  vpc_id = aws_vpc.main.id
+  for_each = aws_subnet.db
+  vpc_id   = aws_vpc.main.id
   tags = {
     Name = "${local.cluster_name}-db-rt"
   }
 }
-
 # private db route table association
 resource "aws_route_table_association" "db" {
   for_each       = aws_subnet.db
   subnet_id      = each.value.id
-  route_table_id = aws_route_table.db.id
+  route_table_id = aws_route_table.db[each.key].id
 }
