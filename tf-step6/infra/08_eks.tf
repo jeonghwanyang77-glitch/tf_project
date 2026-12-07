@@ -102,3 +102,7 @@ resource "aws_eks_addon" "metrics_server" {
     Name = "${local.cluster_name}-metrics-server"
   }
 }
+
+# ───────────────────────────
+# 추가 관리자 관리, 추가 등 처리
+# ───────────────────────────

@@ -66,3 +66,9 @@ variable "cluster_endpoint_public_access_cidrs" {
   description = "EKS public api 접근할 수 있는 CIDR 범위"
   type        = list(string)
 }
+
+variable "additional_admin_role_arn" {
+  default     = []
+  description = "EKS에 추가 관리자 IAM ROLE ARN 목록"
+  type        = set(string)
+}
