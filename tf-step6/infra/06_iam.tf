@@ -1,0 +1,33 @@
+# ───────────────────────────
+# EKS Cluster Role 생성
+# Auto Mode에서 컴퓨팅, 네트워킹, LB, 스토리지 처리등등 관리하는 권한 부여
+# 해당 권한을 가진 Role을 리소스에 부여함으로서 서비스 사용에 불편함없이 이용하도록 작성
+# ───────────────────────────
+
+# EKS Cluster
+# 1. aws_iam_policy_document 정책 조회(data)
+data "aws_iam_policy_document" "eks_cluster" {
+  
+}
+# 2. aws_iam_role 역활 생성(resource)
+resource "aws_iam_role" "eks_cluster" {
+  
+}
+# 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
+resource "aws_iam_role_policy_attachment" "eks_cluster" {
+  
+}
+
+# EKS Auto Mode
+# 1. aws_iam_policy_document 정책 조회(data)
+data "aws_iam_policy_document" "eks_auto_mode" {
+  
+}
+# 2. aws_iam_role 역활 생성(resource)
+resource "aws_iam_role" "eks_auto_mode" {
+  
+}
+# 3. aws_iam_role_policy_attachment 추가정책을 role에 연결(resource)
+resource "aws_iam_role_policy_attachment" "eks_auto_mode" {
+  
+}
