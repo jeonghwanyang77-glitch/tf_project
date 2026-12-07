@@ -123,7 +123,7 @@ resource "aws_route_table" "app" {
   }
 }
 # private app route table association
-resource "aws_route_table_association" "private" {
+resource "aws_route_table_association" "app" {
   for_each       = aws_subnet.app
   subnet_id      = each.value.id
   route_table_id = aws_route_table.app[each.key].id
