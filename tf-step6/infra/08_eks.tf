@@ -30,12 +30,21 @@ resource "aws_eks_cluster" "main" {
 
   # 쿠버네티스 네트워크 설정
   kubernetes_network_config {
-
+    # 쿠버네티스 클러스터 내부용에서 사용하는 가상 IP 대역 => VPC, pod, node에서 사용하는 CIDR과 겹치면 x
+    # 범위를 다르게 구성 => 충돌 x
+    service_ipv4_cidr = "172.20.0.0/16"
+    # 로드밸런스 서비스 활용
+    elastic_load_balancing {
+      enabled = true
+    }
   }
 
   # 쿠버네티스 영구 스토리지 설정
   storage_config {
-
+    # 볼륨 생성 -> pod 연결 <- 오토 모드에서 블록 스토리지 관리 기능 활성화
+    block_storage {
+      enabled = true
+    }
   }
 
   # EKS가 사용하는 vpc, api 엔드포인트 설정
