@@ -1,0 +1,39 @@
+# ───────────────────────────
+# 반복, 상수 값들 조합 문자열 등 구성
+# ───────────────────────────
+locals {
+  # 쿠버네티스 > 데이터 플레인 > 클러스터명
+  cluster_name = "${var.project_name}-${var.environment}-ct"
+  # 멀티 AZ (가용영역)
+  az_keys = ["a", "c"]
+  # 퍼블릭 subnet의 az와 cidr블럭 구성 (반복)
+  public_subnets = {
+    for index, key in local.az_keys: key => {
+        az   = var.availability_zone[index]
+        cidr = var.public_subnet_cidr[index]
+    }
+  }
+  # 출력 값
+  #  public_subnets = {
+  #    a = {
+  #        az   = "ap-northeast-2a"
+  #        cidr = "10.0.1.0/24"
+  #    }
+  #    ...
+  #  }
+  # app 서브넷
+  app_subnets = {
+    for index, key in local.az_keys: key => {
+        az   = var.availability_zone[index]
+        cidr = var.app_subnet_cidr[index]
+    }
+  }
+
+  # db 서브넷
+  db_subnets = {
+    for index, key in local.az_keys: key => {
+        az   = var.availability_zone[index]
+        cidr = var.db_subnet_cidr[index]
+    }
+  }
+}
