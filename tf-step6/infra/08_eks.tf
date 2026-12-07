@@ -87,3 +87,18 @@ resource "aws_eks_cluster" "main" {
     aws_cloudwatch_log_group.eks                  # 컨트롤 플레인 로그기록할 세팅 완료
   ]
 }
+
+# ───────────────────────────
+# metrics-server addon 구성 (CPU 사용량등 체크 => pod 증감할 때 판단 지표)
+# ───────────────────────────
+# Node, Pod등의 CPU, 메모리 사용량 수집 -> 모니터링 -> pod 확장/감소 -> 필요 시 Node 증감 관여 판란 근거
+# 향후 모니터링 기능 관제 -> 프로메테우스/그라파나등 활용 확인
+resource "aws_eks_addon" "metrics_server" {
+  cluster_name                = aws_eks_cluster.main.name
+  addon_name                  = "metrics-server"
+  resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
+  tags = {
+    Name = "${local.cluster_name}-metrics-server"
+  }
+}
