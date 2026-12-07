@@ -103,7 +103,7 @@ L infra                     : 인프라 구성
     L [v]04_providers.tf       : aws, 리전, 공용태그
     L [v]05_vpc.tf             : vpc, subnet, igw. nat(x), route table
 
-    L 06_iam.tf             : eks cluster role, auto mode role 구성
+    L [v]06_iam.tf             : eks cluster role, auto mode role 구성
     L *07_logging.tf        : eks 컨트롤 plane -> 발생 로그 -> cloud watch
     L *08_eks.tf            : 쿠버네티스 구성, Auto mode 기반
     L 09_security.tf        : 보안그룹
