@@ -59,7 +59,7 @@ data "aws_iam_policy_document" "eks_auto_mode" {
 # 2. aws_iam_role 역활 생성(resource)
 resource "aws_iam_role" "eks_auto_mode" {
   # role 이름(고유)
-  name = "${local.cluster_name}-cluster-role"
+  name = "${local.cluster_name}-auto-mode-role"
   # 조회 후 반영
   assume_role_policy = data.aws_iam_policy_document.eks_auto_mode.json
 }
