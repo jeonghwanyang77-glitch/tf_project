@@ -63,3 +63,11 @@ locals {
     ecr    = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
   }
 }
+
+# ECR 저장소 하나로 묶음 -> 반복
+locals {
+  ecr_repositorys = {
+    web = aws_ecr_repository.web.name
+    was = aws_ecr_repository.was.name
+  }
+}

@@ -106,9 +106,9 @@ L infra                     : 인프라 구성
     L [v]06_iam.tf             : eks cluster role, auto mode role 구성
     L [v]07_logging.tf         : eks 컨트롤 plane -> 발생 로그 -> cloud watch
     L [*]08_eks.tf             : 쿠버네티스 구성, Auto mode 기반
-    
-    L 09_security.tf        : 보안그룹
-    L *10_ecr.tf            : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
+
+    L [v]09_security.tf        : 보안그룹
+    L [v]10_ecr.tf             : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
     L 11_rds.tf             : mysql, secret manager
     L 12_output.tf          : 접속 정보, 기타 정보 출력 -> 스크립트파일이 사용
     L terraform.tfvars
@@ -202,4 +202,28 @@ AmazonEC2ContainerRegistryPullOnly
 "authenticator",     # AWS IAM 인증 처리        
 "controllerManager", # Deployment, ReplicaSet 제어 > pod 수치/증감
 "scheduler"          # Pod가 어떤 node에 배치되는가 기록
+```
+
+# ECR 저장소 rule (json 형식)
+```
+{
+    # lifecycle 규칙 실행 우선순위
+    rulePriority = 1
+    # 설명
+    description = "최신 이미지 10개만 유지"
+    # 선택
+    selection = {
+        # 태그 존재여부 상관없다. 모든 이미지 대상
+        tagStatus = "any"
+        # 기준
+        countNumber = 10
+        # 저장된 이미지 개수가 기준을 초과하면 오래된 이미지를 제외->최신순
+        countType = "imageCountMoreThan"
+    }
+    # 액선
+    action = {
+        # 오래된 이미지 만료시켜서 삭제
+        type = "expire"
+    }
+}
 ```
