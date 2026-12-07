@@ -60,3 +60,9 @@ variable "kubernetes_version" {
   description = "최신버전 2단계 하위 사용 -> 최신까지 변경"
   type        = string
 }
+
+variable "cluster_endpoint_public_access_cidrs" {
+  default     = ["0.0.0.0/0"]
+  description = "EKS public api 접근할 수 있는 CIDR 범위"
+  type        = list(string)
+}
