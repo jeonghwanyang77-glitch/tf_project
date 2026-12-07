@@ -162,9 +162,12 @@ L scripts
     - 클러스터 관리, 제어하기 위한 CLI 도구
     - pod/컨테이너 배포, 리소스 생성/삭제, 상태 조회 로그 확인 등 (외부에서 가능)
         ```
-            kubectl -> internet -> alb -> ingress -> api server(컨트롤플레인 소속) -> ...
+            kubectl(로컬PC->rest api 전달됨(https)) -> internet -> alb -> ingress -> api server(컨트롤플레인 소속) -> ...
         ```
     - 현재 스크립트에 명령어에 따른 작업들이 배치되어 있음
+    - 큐브컨트롤, 큐브커틀, 쿠베씨티엘
+    - k8s (k ubernete(8문자) s) -> 8문자 생략, kube(큐브)
+    - 어원 => 조타수/항해사(그리스어)
 
 2. 테라폼을 이용하여서 인프라 구성
 3. 쿠버네티스 관련 app.yaml.tpl 작성
