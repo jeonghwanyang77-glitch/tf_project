@@ -22,4 +22,35 @@ resource "aws_eks_cluster" "main" {
     # 테라폼으로 클러스터를 생성한 IAM 사용자/[v]Role에 최초 클러스터 관리자 권한 부여
     bootstrap_cluster_creator_admin_permissions = true
   }
+
+  # EKS Auto Mode compute 설정
+  compute_config {
+    
+  }
+
+  # 쿠버네티스 네트워크 설정
+  kubernetes_network_config {
+    
+  }
+
+  # 쿠버네티스 영구 스토리지 설정
+  storage_config {
+
+  }
+
+  # EKS가 사용하는 vpc, api 엔드포인트 설정
+  vpc_config {
+    
+  }
+
+  # 컨트롤 플레인 로그
+  enabled_cluster_log_types = [  ]
+
+  # 태그
+  tags = {
+    
+  }
+
+  # 의존성
+  depends_on = [  ]
 }
