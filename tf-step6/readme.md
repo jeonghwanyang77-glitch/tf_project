@@ -104,7 +104,7 @@ L infra                     : 인프라 구성
     L [v]05_vpc.tf             : vpc, subnet, igw. nat(x), route table
 
     L [v]06_iam.tf             : eks cluster role, auto mode role 구성
-    L *07_logging.tf        : eks 컨트롤 plane -> 발생 로그 -> cloud watch
+    L [v]07_logging.tf         : eks 컨트롤 plane -> 발생 로그 -> cloud watch
     L *08_eks.tf            : 쿠버네티스 구성, Auto mode 기반
     L 09_security.tf        : 보안그룹
     L *10_ecr.tf            : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
