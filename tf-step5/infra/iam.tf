@@ -12,8 +12,8 @@ data "aws_iam_policy_document" "ec2_assume" {
     actions = ["sts:AssumeRole"]
     # ec2 조회
     principals {
-      type        = "service"
-      identifiers = ["ec2.amazon.com"] # s3.amazon.com => 서비스명.amazon.com
+      type        = "Service"
+      identifiers = ["ec2.amazonaws.com"] # s3.amazonaws.com => 서비스명.amazon.com
     }
   }
 }
