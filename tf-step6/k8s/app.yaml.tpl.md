@@ -160,27 +160,27 @@ spec:
 # Web HorizontalPodAutoscaler : 부하에 따른 Pod 수 조절
 # ─────────────────────────────────────────────
 apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
+kind: HorizontalPodAutoscaler                    # 부하에 따른 조절에 대한 리소스 (HPA), Autoscaler
 metadata:
-  name: web-hpa
+  name: web-hpa                                  # 이름
   namespace: ${APP_NAMESPACE}
 spec:
-  scaleTargetRef:
+  scaleTargetRef:                                # 대상 리소스 지정
     apiVersion: apps/v1
-    kind: Deployment
-    name: web
-  minReplicas: 2
-  maxReplicas: 6
-  behavior:
-    scaleDown:
-      stabilizationWindowSeconds: 300
-  metrics:
-    - type: Resource
+    kind: Deployment                             # Deployment 대상
+    name: web                                    # 이름 : web
+  minReplicas: 2                                 # 최소유지 pod 개수
+  maxReplicas: 6                                 # 최대확장 pod 개수
+  behavior:                                      # 동작 정책
+    scaleDown:                                   # 축소(감소)
+      stabilizationWindowSeconds: 300            # 축소 시 복제본 수를 고려하는 시간(초) 설정
+  metrics:                                       # 확대/축소 판단 근거 => 평가
+    - type: Resource                             # 리소스 사용량
       resource:
-        name: cpu
+        name: cpu                                # cpu 대상
         target:
-          type: Utilization
-          averageUtilization: 60
+          type: Utilization                      # 요청 자원량 대비 사용률 기준으로 계산
+          averageUtilization: 60                 # CPU 요청 대비 전체 대상 pod의 평균 목표 사용률(%)
 
 # ─────────────────────────────────────────────
 # Was Service : Pod 접근 및 연결
