@@ -146,15 +146,15 @@ spec:
 # Web PodDisruptionBudget : 자발적 중단 시 가용성 보호
 # ─────────────────────────────────────────────
 apiVersion: policy/v1
-kind: PodDisruptionBudget
+kind: PodDisruptionBudget                        # 리소스 종류
 metadata:
-  name: web-pdb
-  namespace: ${APP_NAMESPACE}
+  name: web-pdb                                  # 이름 지정
+  namespace: ${APP_NAMESPACE}                    # 네임스페이스 지정 => 소속
 spec:
-  minAvailable: 1
+  minAvailable: 1                                # 문제/이유 => pod중단 시 최소 유지해야하는 개수
   selector:
     matchLabels:
-      app: web
+      app: web                                   # 대상 pod의 라벨은 오직 web
 
 # ─────────────────────────────────────────────
 # Web HorizontalPodAutoscaler : 부하에 따른 Pod 수 조절
