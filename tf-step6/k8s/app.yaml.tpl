@@ -1,3 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${APP_NAMESPACE}
+---
+
 apiVersion: eks.amazonaws.com/v1
 kind: IngressClassParams
 metadata:
@@ -5,6 +11,7 @@ metadata:
 spec:
   scheme: internet-facing
 ---
+
 apiVersion: networking.k8s.io/v1
 kind: IngressClass
 metadata:
@@ -18,117 +25,41 @@ spec:
     kind: IngressClassParams
     name: alb
 ---
-apiVersion: v1
-kind: Namespace
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
 metadata:
-  name: ${APP_NAMESPACE}
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: was
+  name: public-alb
   namespace: ${APP_NAMESPACE}
 spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: was
-  template:
-    metadata:
-      labels:
-        app: was
-        tier: backend
-    spec:
-      topologySpreadConstraints:
-        - maxSkew: 1
-          minDomains: 2
-          topologyKey: topology.kubernetes.io/zone
-          whenUnsatisfiable: DoNotSchedule
-          labelSelector:
-            matchLabels:
-              app: was
-      containers:
-        - name: was
-          image: ${WAS_IMAGE}
-          imagePullPolicy: Always
-          ports:
-            - name: http
-              containerPort: 8000
-          envFrom:
-            - secretRef:
-                name: rds-secret
-          resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            limits:
-              cpu: 500m
-              memory: 512Mi
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: http
-            initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
-            failureThreshold: 3
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: http
-            initialDelaySeconds: 15
-            periodSeconds: 20
-            timeoutSeconds: 3
-            failureThreshold: 3
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-service
+                port:
+                  number: 80
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
-  name: was-service
+  name: web-service
   namespace: ${APP_NAMESPACE}
 spec:
   selector:
-    app: was
+    app: web
   ports:
     - name: http
-      port: 8000
+      port: 80
       targetPort: http
   type: ClusterIP
 ---
-apiVersion: policy/v1
-kind: PodDisruptionBudget
-metadata:
-  name: was-pdb
-  namespace: ${APP_NAMESPACE}
-spec:
-  minAvailable: 1
-  selector:
-    matchLabels:
-      app: was
----
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: was-hpa
-  namespace: ${APP_NAMESPACE}
-spec:
-  scaleTargetRef:
-    apiVersion: apps/v1
-    kind: Deployment
-    name: was
-  minReplicas: 2
-  maxReplicas: 6
-  behavior:
-    scaleDown:
-      stabilizationWindowSeconds: 300
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 60
----
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -184,20 +115,7 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: web-service
-  namespace: ${APP_NAMESPACE}
-spec:
-  selector:
-    app: web
-  ports:
-    - name: http
-      port: 80
-      targetPort: http
-  type: ClusterIP
----
+
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
@@ -209,6 +127,7 @@ spec:
     matchLabels:
       app: web
 ---
+
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -232,20 +151,113 @@ spec:
           type: Utilization
           averageUtilization: 60
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+
+apiVersion: v1
+kind: Service
 metadata:
-  name: public-alb
+  name: was-service
   namespace: ${APP_NAMESPACE}
 spec:
-  ingressClassName: alb
-  rules:
-    - http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: web-service
-                port:
-                  number: 80
+  selector:
+    app: was
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+  type: ClusterIP
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: was
+  namespace: ${APP_NAMESPACE}
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: was
+  template:
+    metadata:
+      labels:
+        app: was
+        tier: backend
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          minDomains: 2
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: was
+
+      containers:
+        - name: was
+          image: ${WAS_IMAGE}
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: rds-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+---
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: was-pdb
+  namespace: ${APP_NAMESPACE}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: was
+---
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: was-hpa
+  namespace: ${APP_NAMESPACE}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: was
+  minReplicas: 2
+  maxReplicas: 6
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
