@@ -235,3 +235,30 @@ output "kubeconfig_command" {
   value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${aws_eks_cluster.main.name}"
 }
 ```
+
+# 실행
+- docker desktop 가동
+- 스크립트 실행
+```
+# 윈도우 (ps)
+./tf_step6/apply-all-v2.bat
+```
+
+- 생성완료 후
+```
+# 사이트 주소 확인 -> ALB 주소 획득
+kubectl get ingress -n ai-cp2-08
+----
+address 파트 값 획득
+
+# 브라우저
+http://<address 파트 값> 접속
+```
+
+- 대시보드 확인 (리소스 생성된 결과물)
+
+- 해제
+```
+# 윈도우 (ps)
+./tf_step6/destroy-all.bat
+```

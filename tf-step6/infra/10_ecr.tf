@@ -44,7 +44,7 @@ resource "aws_ecr_lifecycle_policy" "main" {
   repository = each.value
   # 정책 구성 => HCL 작성 => json 변환 처리
   policy = jsonencode({
-    roles = [
+    rules = [
       {
         # lifecycle 규칙 실행 우선순위
         rulePriority = 1
